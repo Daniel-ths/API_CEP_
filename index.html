@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RethinkCEP - Consulta de Endereço</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="container">
+        <div class="search-card">
+            <h1>Explorador de Endereços</h1>
+            <p>Digite um CEP para descobrir o endereço completo.</p>
+            
+            <form id="cepForm">
+                <label for="cepInput" class="input-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="input-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657l-4.243 4.243a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="cepInput" 
+                        placeholder="00000-000"
+                        maxlength="9" 
+                        required 
+                    />
+                </label>
+                <button type="submit">Consultar</button>
+            </form>
+
+            <div id="loader" class="loader hidden"></div>
+            <p id="errorMessage" class="error-message hidden"></p>
+        </div>
+
+        <div id="resultCard" class="result-card hidden">
+            <h2>Endereço Encontrado</h2>
+            <table>
+                <tbody>
+                    <tr>
+                        <td><strong>Logradouro:</strong></td>
+                        <td data-logradouro></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bairro:</strong></td>
+                        <td data-bairro></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cidade:</strong></td>
+                        <td data-cidade></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Estado:</strong></td>
+                        <td data-estado></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CEP:</strong></td>
+                        <td data-cep></td>
+                    </tr>
+                    <tr>
+                        <td><strong>DDD:</strong></td>
+                        <td data-ddd></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
